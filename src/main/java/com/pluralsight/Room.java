@@ -41,9 +41,14 @@ public class Room {
     }
 
     // check guest in
-    public void checkIn() {
-        occupied = true;
-        dirty = true;
+    public boolean checkIn() {
+       boolean status = false;
+       if (this.occupied == false && this.dirty == false) {
+           occupied = true;
+           status = true;
+           dirty = true;
+       }
+        return status;
     }
 
     // check guest out
